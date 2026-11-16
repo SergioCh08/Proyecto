@@ -56,7 +56,10 @@ def mostrar_recomendacion(
 
 # Interacción inicial con el usuario
 nombre = input("¿Cuál es tu nombre?: ")
-print("Hola,", nombre + "!")
+
+# AVANCE 8: Manejo de cadenas (strings) - Normalización del nombre
+nombre_limpio = nombre.strip().capitalize()
+print("¡Hola,", nombre_limpio + "!")
 
 # AVANCE 6: Incorpora a tu proyecto libre listas (arreglos)
 # (Creación de la lista 'historial_recomendaciones')
@@ -209,8 +212,9 @@ while continuar.lower() == "si" or continuar.lower() == "sí":
         puntaje_rec = cancion3
         mostrar_recomendacion(nombre_cancion_rec, artista_cancion_rec, puntaje_rec)
 
-# AVANCE 6: Uso del método .append() en la lista para agregar elementos
-    historial_recomendaciones.append(nombre_cancion_rec + " - " + artista_cancion_rec + " (" + str(puntaje_rec) + " puntos)")
+# AVANCE 6 & 8: Uso del método .append() y manipulación de strings (f-strings / mayúsculas)
+    recomendacion_texto = f"{nombre_cancion_rec} - {artista_cancion_rec} ({puntaje_rec} puntos)".upper()
+    historial_recomendaciones.append(recomendacion_texto)
 
 # Preguntar al usuario si desea realizar otra consulta para el control del ciclo while
     continuar = input("¿Te gustaría buscar otra recomendación musical? (sí/no): ")
@@ -222,13 +226,15 @@ print("========================================")
 for fila in catalogo_detalles:
     print("Canción:", fila[0], "| Género:", fila[1], "| Artista:", fila[2], "| Mood:", fila[3])
 
-# AVANCE 6: Recorrer la lista (arreglo) con un ciclo 'for'
+# AVANCE 6 & 8: Recorrer la lista (arreglo) y formateo de cadenas con métodos de reemplazo
 if len(historial_recomendaciones) > 0:
     print("\n========================================")
-    print("HISTORIAL DE RECOMENDACIONES DE LA SESIÓN:")
+    print(f"HISTORIAL DE RECOMENDACIONES DE LA SESIÓN DE: {nombre_limpio.upper()}")
     print("========================================")
     for cancion_guardada in historial_recomendaciones:
-        print("•", cancion_guardada)
+        # Reemplazo de texto como ejemplo de manejo avanzado de strings
+        cancion_formateada = cancion_guardada.replace("PUNTOS", "PTS")
+        print("•", cancion_formateada)
     print("========================================")
 
 # Mensaje final al salir del programa
