@@ -1,0 +1,64 @@
+Espresso,Pop,Sabrina Carpenter,Fiesta
+Please Please Please,Pop,Sabrina Carpenter,Romantico
+Bed Chem,Pop,Sabrina Carpenter,Fiesta
+Houdini,Pop,Dua Lipa,Energico
+Levitating,Pop,Dua Lipa,Fiesta
+Training Season,Pop,Dua Lipa,Energico
+Birds Of A Feather,Pop,Billie Eilish,Relajado
+WILDFLOWER,Pop,Billie Eilish,Romantico
+CHIHIRO,Pop,Billie Eilish,Energico
+vampire,Pop,Olivia Rodrigo,Romantico
+good 4 u,Pop,Olivia Rodrigo,Energico
+traitor,Pop,Olivia Rodrigo,Relajado
+Cruel Summer,Pop,Taylor Swift,Energico
+Anti-Hero,Pop,Taylor Swift,Relajado
+Lover,Pop,Taylor Swift,Romantico
+we can't be friends,Pop,Ariana Grande,Romantico
+7 rings,Pop,Ariana Grande,Fiesta
+Save Your Tears (ft. Ariana Grande),R&B,The Weeknd & Ariana Grande,Romantico
+Paint The Town Red,Pop,Doja Cat,Energico
+Kiss Me More,Pop,Doja Cat,Fiesta
+Need to Know,R&B,Doja Cat,Romantico
+Mantra,K-Pop,Jennie,Energico
+Solo,K-Pop,Jennie,Fiesta
+One Of The Girls (ft. Jennie),R&B,The Weeknd & Jennie,Relajado
+Pink Venom,K-Pop,BLACKPINK,Energico
+How You Like That,K-Pop,BLACKPINK,Fiesta
+Lovesick Girls,K-Pop,BLACKPINK,Romantico
+Supernova,K-Pop,aespa,Energico
+Whiplash,K-Pop,aespa,Energico
+Drama,K-Pop,aespa,Fiesta
+Magnetic,K-Pop,ILLIT,Fiesta
+Cherish (My Love),K-Pop,ILLIT,Romantico
+Ditto,K-Pop,NewJeans,Relajado
+OMG,K-Pop,NewJeans,Energico
+Super Shy,K-Pop,NewJeans,Fiesta
+Snooze,R&B,SZA,Relajado
+Kill Bill,R&B,SZA,Romantico
+Saturn,R&B,SZA,Relajado
+Essence,Afrobeats,Wizkid,Relajado
+Last Last,Afrobeats,Burna Boy,Energico
+City Boys,Afrobeats,Burna Boy,Fiesta
+Calm Down,Afrobeats,Rema,Romantico
+Water,Afrobeats,Tyla,Fiesta
+Jump,Afrobeats,Tyla,Energico
+Unavailable,Afrobeats,Davido,Fiesta
+As It Was,Pop,Harry Styles,Relajado
+Watermelon Sugar,Pop,Harry Styles,Fiesta
+Late Night Talking,Pop,Harry Styles,Energico
+Starboy,R&B,The Weeknd,Energico
+Die For You,R&B,The Weeknd,Romantico
+Is There Someone Else?,R&B,The Weeknd,Relajado
+Summertime Sadness,Pop,Lana Del Rey,Romantico
+Video Games,Pop,Lana Del Rey,Relajado
+Doin' Time,R&B,Lana Del Rey,Relajado
+CUFF IT,R&B,Beyoncé,Fiesta
+TEXAS HOLD 'EM,Pop,Beyoncé,Energico
+Halo,R&B,Beyoncé,Romantico
+Bad Romance,Pop,Lady Gaga,Energico
+Shallow,Pop,Lady Gaga,Romantico
+Rain On Me,Pop,Lady Gaga,Fiesta
+Levitating Remix,Pop,Dua Lipa & DaBaby,Fiesta
+Peaches,R&B,Justin Bieber,Relajado
+Snooze Remix,R&B,SZA & Justin Bieber,Romantico
+APT.,Pop,ROSÉ & Bruno Mars,Fiesta
