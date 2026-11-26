@@ -1,9 +1,9 @@
 # AVANCE 1: Selección de proyecto
-# Proyecto Libre: RECOMENDADOR MUSICAL
+# Proyecto Libre: Recomenadador musical!
 print("RECOMENDADOR MUSICAL")
 
 # AVANCE 3: Incorpora a tu proyecto libre uso de funciones
-# Función encargada de calcular la compatibilidad de una canción 
+# Función para calcular la compatibilidad de una canción 
 def calcular_compatibilidad(
     genero_cancion,
     artista_cancion,
@@ -65,13 +65,14 @@ print("¡Hola,", nombre_limpio + "!")
 # (Creación de la lista 'historial_recomendaciones')
 historial_recomendaciones = []
 
-# AVANCE 7: Incorpora a tu proyecto libre listas anidadas (matrices)
-# (Matriz que almacena información detallada del catálogo de canciones: [Nombre, Género, Artista, Mood])
-catalogo_detalles = [
-    ["Espresso", "Pop", "Sabrina Carpenter", "Fiesta"],
-    ["Mantra", "K-Pop", "Jennie", "Energico"],
-    ["One Of The Girls", "R&B", "The Weeknd", "Relajado"]
-]
+# AVANCE 7 y 9: Manejo de archivos + lista anidada (matriz) con la lista de canciones
+catalogo_detalles = []
+archivo = open("canciones.txt", "r")
+for linea in archivo:
+    if linea.strip() != "":
+        cancion_lista = linea.strip().split(",")
+        catalogo_detalles.append(cancion_lista)
+archivo.close()
 
 # AVANCE 5: Incorpora a tu proyecto libre estructuras de repetición (ciclos)
 # (Ciclo while para permitir repetir el recomendador)
@@ -161,58 +162,38 @@ while continuar.lower() == "si" or continuar.lower() == "sí":
         mood_usuario = "Energico"
         print("Opción no válida. Se utilizará música energética por defecto.")
 
-# Cálculo de compatibilidad enviando parámetros a la función
-    cancion1 = calcular_compatibilidad(
-        "Pop",
-        "Sabrina Carpenter",
-        "Fiesta",
-        genero_usuario,
-        segundo_genero,
-        artista_usuario,
-        mood_usuario)
-    cancion2 = calcular_compatibilidad(
-        "K-Pop",
-        "Jennie",
-        "Energico",
-        genero_usuario,
-        segundo_genero,
-        artista_usuario,
-        mood_usuario)
-    cancion3 = calcular_compatibilidad(
-        "R&B",
-        "The Weeknd",
-        "Relajado",
-        genero_usuario,
-        segundo_genero,
-        artista_usuario,
-        mood_usuario)
+# Cálculo de compatibilidad recorriendo la lista de canciones cargada del archivo
+    mayor_puntaje = -1
+    nombre_cancion_rec = ""
+    artista_cancion_rec = ""
+
+    for cancion in catalogo_detalles:
+        puntaje_actual = calcular_compatibilidad(
+            cancion[1],
+            cancion[2],
+            cancion[3],
+            genero_usuario,
+            segundo_genero,
+            artista_usuario,
+            mood_usuario)
+
+        if puntaje_actual > mayor_puntaje:
+            mayor_puntaje = puntaje_actual
+            nombre_cancion_rec = cancion[0]
+            artista_cancion_rec = cancion[2]
 
 # Nivel de compatibilidad encontrado usando condicionales
-    if cancion1 >= 9 or cancion2 >= 9 or cancion3 >= 9:
+    if mayor_puntaje >= 9:
         print("\n¡Encontramos una canción con alta compatibilidad!")
-    elif cancion1 >= 6 or cancion2 >= 6 or cancion3 >= 6:
+    elif mayor_puntaje >= 6:
         print("\nEncontramos una canción con compatibilidad moderada.")
     else:
         print("\nLa compatibilidad con las canciones disponibles es baja.")
 
-# Estructura condicional para determinar cuál canción obtuvo la mayor puntuación
-    if cancion1 >= cancion2 and cancion1 >= cancion3:
-        nombre_cancion_rec = "Espresso"
-        artista_cancion_rec = "Sabrina Carpenter"
-        puntaje_rec = cancion1
-        mostrar_recomendacion(nombre_cancion_rec, artista_cancion_rec, puntaje_rec)
-    elif cancion2 >= cancion1 and cancion2 >= cancion3:
-        nombre_cancion_rec = "Mantra"
-        artista_cancion_rec = "Jennie"
-        puntaje_rec = cancion2
-        mostrar_recomendacion(nombre_cancion_rec, artista_cancion_rec, puntaje_rec)
-    else:
-        nombre_cancion_rec = "One Of The Girls"
-        artista_cancion_rec = "The Weeknd"
-        puntaje_rec = cancion3
-        mostrar_recomendacion(nombre_cancion_rec, artista_cancion_rec, puntaje_rec)
+    puntaje_rec = mayor_puntaje
+    mostrar_recomendacion(nombre_cancion_rec, artista_cancion_rec, puntaje_rec)
 
-# AVANCE 6 & 8: Uso del método .append() y manipulación de strings (f-strings / mayúsculas)
+# AVANCE 6 y 8: Uso del .append() y strings 
     recomendacion_texto = f"{nombre_cancion_rec} - {artista_cancion_rec} ({puntaje_rec} puntos)".upper()
     historial_recomendaciones.append(recomendacion_texto)
 
@@ -226,7 +207,7 @@ print("========================================")
 for fila in catalogo_detalles:
     print("Canción:", fila[0], "| Género:", fila[1], "| Artista:", fila[2], "| Mood:", fila[3])
 
-# AVANCE 6 & 8: Recorrer la lista (arreglo) y formateo de cadenas con métodos de reemplazo
+# AVANCE 6 & 8: Recorrer la lista cadenas
 if len(historial_recomendaciones) > 0:
     print("\n========================================")
     print(f"HISTORIAL DE RECOMENDACIONES DE LA SESIÓN DE: {nombre_limpio.upper()}")
