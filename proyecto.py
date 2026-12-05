@@ -1,9 +1,21 @@
-# AVANCE 1: Selección de proyecto
-# Proyecto Libre: Recomenadador musical!
+import os
+import random
+
+# AVANCE 1: Seleccion de proyecto
+# Proyecto Libre: Recomendador musical!
 print("RECOMENDADOR MUSICAL")
 
+
+def pedir_entero(mensaje, por_defecto):
+    try:
+        return int(input(mensaje))
+    except ValueError:
+        print("Entrada no valida. Se usara un valor por defecto.")
+        return por_defecto
+
+
 # AVANCE 3: Incorpora a tu proyecto libre uso de funciones
-# Función para calcular la compatibilidad de una canción 
+# Funcion para calcular la compatibilidad de una cancion
 def calcular_compatibilidad(
     genero_cancion,
     artista_cancion,
@@ -11,85 +23,98 @@ def calcular_compatibilidad(
     genero_usuario,
     segundo_genero,
     artista_usuario,
-    mood_usuario):
+    mood_usuario,
+):
     puntuacion = 0
 
-# AVANCE 2: Incorpora a tu proyecto libre operaciones con operadores
-# (Operadores aritméticos y lógicos para el cálculo de compatibilidad)
-# Suma puntos si el género principal coincide
+    # AVANCE 2: Incorpora a tu proyecto libre operaciones con operadores
+    # (Operadores aritmeticos y logicos para el calculo de compatibilidad)
     if genero_cancion == genero_usuario:
         puntuacion = puntuacion + 4
 
-# Suma puntos si el segundo género coincide
     if genero_cancion == segundo_genero:
         puntuacion = puntuacion + 2
 
-# Suma puntos si el artista favorito coincide
     if artista_cancion == artista_usuario:
         puntuacion = puntuacion + 3
 
-# Suma puntos si el estado de ánimo (mood) coincide
     if mood_cancion == mood_usuario:
         puntuacion = puntuacion + 3
 
-# Extra si coincide el género principal y el mood al mismo tiempo
+    # Extra si coincide el genero principal y el mood al mismo tiempo
     if genero_cancion == genero_usuario and mood_cancion == mood_usuario:
         puntuacion = puntuacion + 2
 
-# Extra si coincide algún género y el artista favorito
-    if (genero_cancion == genero_usuario or
-        genero_cancion == segundo_genero) and artista_cancion == artista_usuario:
+    # Extra si coincide algun genero y el artista favorito
+    if (
+        genero_cancion == genero_usuario or genero_cancion == segundo_genero
+    ) and artista_cancion == artista_usuario:
         puntuacion = puntuacion + 2
 
     return puntuacion
 
-# Función para mostrar en pantalla la canción recomendada y su puntaje final
-def mostrar_recomendacion(
-    nombre_cancion,
-    artista_cancion,
-    puntuacion):
+
+# Funcion para mostrar en pantalla una cancion recomendada y su puntaje final
+def mostrar_recomendacion(posicion, nombre_cancion, artista_cancion, puntuacion):
     print("\n----------------------------------------")
-    print("¡Canción recomendada para ti!")
+    print("Recomendacion #" + str(posicion))
     print(nombre_cancion, "-", artista_cancion)
     print("Compatibilidad:", puntuacion, "puntos")
-    print("----------------------------------------\n")
+    print("----------------------------------------")
 
-# Interacción inicial con el usuario
-nombre = input("¿Cuál es tu nombre?: ")
 
-# AVANCE 8: Manejo de cadenas (strings) - Normalización del nombre
+# Interaccion inicial con el usuario
+nombre = input("Cual es tu nombre?: ")
+
+# AVANCE 8: Manejo de cadenas (strings) - Normalizacion del nombre
 nombre_limpio = nombre.strip().capitalize()
-print("¡Hola,", nombre_limpio + "!")
+if nombre_limpio == "":
+    nombre_limpio = "Amigo"
+print("Hola,", nombre_limpio + "!")
 
 # AVANCE 6: Incorpora a tu proyecto libre listas (arreglos)
-# (Creación de la lista 'historial_recomendaciones')
 historial_recomendaciones = []
+
+# Crear canciones.txt de ejemplo si aun no existe para evitar errores
+nombre_archivo = "canciones.txt"
+if not os.path.exists(nombre_archivo):
+    archivo_nuevo = open(nombre_archivo, "w")
+    archivo_nuevo.write("Espresso,Pop,Sabrina Carpenter,Energico\n")
+    archivo_nuevo.write("Houdini,Pop,Dua Lipa,Fiesta\n")
+    archivo_nuevo.write("Save Your Tears,R&B,The Weeknd,Romantico\n")
+    archivo_nuevo.write("Mantra,K-Pop,Jennie,Energico\n")
+    archivo_nuevo.write("WILDFLOWER,Pop,Billie Eilish,Relajado\n")
+    archivo_nuevo.write("Essence,Afrobeats,The Weeknd,Relajado\n")
+    archivo_nuevo.write("Please Please Please,Pop,Sabrina Carpenter,Romantico\n")
+    archivo_nuevo.write("Training Season,Pop,Dua Lipa,Energico\n")
+    archivo_nuevo.write("Blinding Lights,R&B,The Weeknd,Fiesta\n")
+    archivo_nuevo.write("like JENNIE,K-Pop,Jennie,Fiesta\n")
+    archivo_nuevo.close()
 
 # AVANCE 7 y 9: Manejo de archivos + lista anidada (matriz) con la lista de canciones
 catalogo_detalles = []
-archivo = open("canciones.txt", "r")
+archivo = open(nombre_archivo, "r")
 for linea in archivo:
     if linea.strip() != "":
         cancion_lista = linea.strip().split(",")
-        catalogo_detalles.append(cancion_lista)
+        if len(cancion_lista) >= 4:
+            catalogo_detalles.append(cancion_lista)
 archivo.close()
 
-# AVANCE 5: Incorpora a tu proyecto libre estructuras de repetición (ciclos)
-# (Ciclo while para permitir repetir el recomendador)
+# AVANCE 5: Incorpora a tu proyecto libre estructuras de repeticion (ciclos)
 continuar = "si"
-while continuar.lower() == "si" or continuar.lower() == "sí":
-    print("\n Vamos a encontrar música que podría gustarte.")
+while continuar.strip().lower() == "si":
+    print("\nVamos a encontrar musica que podria gustarte.")
 
-# Selección del género musical principal con validación básica
-    print("\nSelecciona tu género musical favorito:")
+    # Seleccion del genero musical principal
+    print("\nSelecciona tu genero musical favorito:")
     print("1. Pop")
     print("2. K-Pop")
     print("3. R&B")
     print("4. Afrobeats")
 
-# AVANCE 4: Incorpora a tu proyecto libre estructuras de decisión
-# (Uso de condicionales if-elif-else para procesar las elecciones del usuario)
-    opcion = int(input("Selecciona una opción (1-4): "))
+    # AVANCE 4: Incorpora a tu proyecto libre estructuras de decision
+    opcion = pedir_entero("Selecciona una opcion (1-4): ", 1)
     if opcion == 1:
         genero_usuario = "Pop"
     elif opcion == 2:
@@ -100,15 +125,15 @@ while continuar.lower() == "si" or continuar.lower() == "sí":
         genero_usuario = "Afrobeats"
     else:
         genero_usuario = "Pop"
-        print("Opción no válida. Se utilizará Pop por defecto.")
+        print("Opcion no valida. Se utilizara Pop por defecto.")
 
-# Selección del segundo género musical de preferencia
-    print("\nSelecciona otro género que también te guste:")
+    # Seleccion del segundo genero musical de preferencia
+    print("\nSelecciona otro genero que tambien te guste:")
     print("1. Pop")
     print("2. K-Pop")
     print("3. R&B")
     print("4. Afrobeats")
-    opcion = int(input("Selecciona una opción (1-4): "))
+    opcion = pedir_entero("Selecciona una opcion (1-4): ", 1)
     if opcion == 1:
         segundo_genero = "Pop"
     elif opcion == 2:
@@ -119,9 +144,9 @@ while continuar.lower() == "si" or continuar.lower() == "sí":
         segundo_genero = "Afrobeats"
     else:
         segundo_genero = "Pop"
-        print("Opción no válida. Se utilizará Pop por defecto.")
+        print("Opcion no valida. Se utilizara Pop por defecto.")
 
-# Selección del artista favorito
+    # Seleccion del artista favorito
     print("\nSelecciona un artista que te guste:")
     print("1. Sabrina Carpenter")
     print("2. Dua Lipa")
@@ -129,7 +154,7 @@ while continuar.lower() == "si" or continuar.lower() == "sí":
     print("4. Jennie")
     print("5. Billie Eilish")
     print("6. Ninguno en especial")
-    opcion = int(input("Selecciona una opción (1-6): "))
+    opcion = pedir_entero("Selecciona una opcion (1-6): ", 6)
     if opcion == 1:
         artista_usuario = "Sabrina Carpenter"
     elif opcion == 2:
@@ -143,13 +168,13 @@ while continuar.lower() == "si" or continuar.lower() == "sí":
     else:
         artista_usuario = "Ninguno"
 
-# Selección del estado de ánimo (mood) deseado
-    print("\n¿Qué tipo de música quieres escuchar?")
-    print("1. Energética")
+    # Seleccion del tipo de musica / estado de animo (mood)
+    print("\nQue tipo de musica quieres escuchar?")
+    print("1. Energetica")
     print("2. Para fiesta")
     print("3. Relajada")
-    print("4. Romántica")
-    opcion = int(input("Selecciona una opción (1-4): "))
+    print("4. Romantica")
+    opcion = pedir_entero("Selecciona una opcion (1-4): ", 1)
     if opcion == 1:
         mood_usuario = "Energico"
     elif opcion == 2:
@@ -160,12 +185,10 @@ while continuar.lower() == "si" or continuar.lower() == "sí":
         mood_usuario = "Romantico"
     else:
         mood_usuario = "Energico"
-        print("Opción no válida. Se utilizará música energética por defecto.")
+        print("Opcion no valida. Se utilizara musica energetica por defecto.")
 
-# Cálculo de compatibilidad recorriendo la lista de canciones cargada del archivo
-    mayor_puntaje = -1
-    nombre_cancion_rec = ""
-    artista_cancion_rec = ""
+    # Calculo de compatibilidad recorriendo la lista de canciones cargada del archivo
+    canciones_evaluadas = []
 
     for cancion in catalogo_detalles:
         puntaje_actual = calcular_compatibilidad(
@@ -175,47 +198,72 @@ while continuar.lower() == "si" or continuar.lower() == "sí":
             genero_usuario,
             segundo_genero,
             artista_usuario,
-            mood_usuario)
+            mood_usuario,
+        )
+        # Agregamos un numero aleatorio pequeno para desempatar de forma variada
+        desempate = random.random()
+        canciones_evaluadas.append([puntaje_actual, desempate, cancion])
 
-        if puntaje_actual > mayor_puntaje:
-            mayor_puntaje = puntaje_actual
-            nombre_cancion_rec = cancion[0]
-            artista_cancion_rec = cancion[2]
+    # Ordenar de mayor a menor puntaje
+    canciones_evaluadas.sort(reverse=True)
 
-# Nivel de compatibilidad encontrado usando condicionales
-    if mayor_puntaje >= 9:
-        print("\n¡Encontramos una canción con alta compatibilidad!")
-    elif mayor_puntaje >= 6:
-        print("\nEncontramos una canción con compatibilidad moderada.")
+    # Tomar hasta 5 recomendaciones
+    top_recomendaciones = canciones_evaluadas[:5]
+
+    if len(top_recomendaciones) > 0:
+        mayor_puntaje = top_recomendaciones[0][0]
+        if mayor_puntaje >= 9:
+            print("\nEncontramos canciones con alta compatibilidad!")
+        elif mayor_puntaje >= 6:
+            print("\nEncontramos canciones con compatibilidad moderada.")
+        else:
+            print("\nLa compatibilidad con las canciones disponibles es baja.")
+
+        print("\nTus", len(top_recomendaciones), "canciones recomendadas:")
+        posicion = 1
+        for item in top_recomendaciones:
+            puntaje_rec = item[0]
+            cancion_rec = item[2]
+            nombre_cancion_rec = cancion_rec[0]
+            artista_cancion_rec = cancion_rec[2]
+
+            mostrar_recomendacion(
+                posicion, nombre_cancion_rec, artista_cancion_rec, puntaje_rec
+            )
+
+            # AVANCE 6 y 8: Uso del .append() y strings
+            recomendacion_texto = (
+                f"{nombre_cancion_rec} - {artista_cancion_rec} ({puntaje_rec} puntos)".upper()
+            )
+            historial_recomendaciones.append(recomendacion_texto)
+            posicion = posicion + 1
     else:
-        print("\nLa compatibilidad con las canciones disponibles es baja.")
+        print("\nNo hay canciones en el catalogo para recomendar.")
 
-    puntaje_rec = mayor_puntaje
-    mostrar_recomendacion(nombre_cancion_rec, artista_cancion_rec, puntaje_rec)
-
-# AVANCE 6 y 8: Uso del .append() y strings 
-    recomendacion_texto = f"{nombre_cancion_rec} - {artista_cancion_rec} ({puntaje_rec} puntos)".upper()
-    historial_recomendaciones.append(recomendacion_texto)
-
-# Preguntar al usuario si desea realizar otra consulta para el control del ciclo while
-    continuar = input("¿Te gustaría buscar otra recomendación musical? (sí/no): ")
+    # Preguntar al usuario si desea realizar otra consulta
+    continuar = input("\nTe gustaria buscar otra recomendacion musical? (si/no): ")
 
 # AVANCE 7: Recorrer la lista anidada (matriz) utilizando un ciclo anidado
 print("\n========================================")
-print("INFORMACIÓN GENERAL DEL CATÁLOGO (MATRIZ):")
+print("INFORMACION GENERAL DEL CATALOGO (MATRIZ):")
 print("========================================")
 for fila in catalogo_detalles:
-    print("Canción:", fila[0], "| Género:", fila[1], "| Artista:", fila[2], "| Mood:", fila[3])
+    datos_fila = ""
+    for dato in fila:
+        if datos_fila == "":
+            datos_fila = dato
+        else:
+            datos_fila = datos_fila + " | " + dato
+    print("Cancion y detalles:", datos_fila)
 
-# AVANCE 6 & 8: Recorrer la lista cadenas
+# AVANCE 6 & 8: Recorrer la lista de cadenas
 if len(historial_recomendaciones) > 0:
     print("\n========================================")
-    print(f"HISTORIAL DE RECOMENDACIONES DE LA SESIÓN DE: {nombre_limpio.upper()}")
+    print(f"HISTORIAL DE RECOMENDACIONES DE LA SESION DE: {nombre_limpio.upper()}")
     print("========================================")
     for cancion_guardada in historial_recomendaciones:
-        # Reemplazo de texto como ejemplo de manejo avanzado de strings
         cancion_formateada = cancion_guardada.replace("PUNTOS", "PTS")
-        print("•", cancion_formateada)
+        print("", cancion_formateada)
     print("========================================")
 
 # Mensaje final al salir del programa
