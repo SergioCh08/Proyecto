@@ -1,0 +1,3 @@
+Corregí y acomodé lo que correspondía al avance 2 (Usa operadores aritméticos de manera correcta y útil) 
+y también el 3 (Separa el código en funciones pequeñas reusables, haciendo uso correcto de paso por parametros y return)
+Serían los únicos avances a revalidar. Gracias!!!
