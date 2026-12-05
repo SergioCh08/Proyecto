@@ -1,5 +1,15 @@
 import os
+# Funcion nueva: os.path.exists()
+# Referencia API Python: The Python Standard Library -> os.path -> os.path.exists(path)
+# Uso: verifica si existe canciones.txt antes de crear o leer el archivo.
+# if not os.path.exists(nombre_archivo):
+
 import random
+# Funcion nueva: random.random()
+# Referencia API Python: The Python Standard Library -> random -> random.random()
+# Uso: genera un numero decimal entre 0.0 y 1.0 para desempatar canciones con el mismo puntaje.
+# desempate = random.random()
+
 
 # AVANCE 1: Seleccion de proyecto
 # Proyecto Libre: Recomendador musical!
@@ -205,6 +215,9 @@ while continuar.strip().lower() == "si":
         canciones_evaluadas.append([puntaje_actual, desempate, cancion])
 
     # Ordenar de mayor a menor puntaje
+    # Metodo nuevo: str.replace()
+    # Referencia API Python: The Python Standard Library -> Built-in Types -> str.replace(old, new)
+    # Uso: cambia "PUNTOS" por "PTS" al imprimir el historial de la sesion.
     canciones_evaluadas.sort(reverse=True)
 
     # Tomar hasta 5 recomendaciones
